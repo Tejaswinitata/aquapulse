@@ -91,6 +91,26 @@ def severity_scores(statuses):
     return {p: w[s] for p, s in statuses.items()}
 
 
+# ---------------- first-run setup ----------------
+# On Streamlit Community Cloud the data/ and models/ folders start empty (they are not in git),
+# so the demo data and the model are created once, on the first start.
+@st.cache_resource(show_spinner="First start: preparing demo data and training the model (1-3 minutes)...")
+def first_run_setup():
+    import subprocess
+    import sys
+    from run_demo import seed
+    root = Path(__file__).parent
+    con0 = db.connect()
+    if db.get_ponds(con0).empty:
+        seed(con0, healthy=False, verbose=False)
+    if not (risk_model.MODEL_PATH.exists() and (root / "reports" / "metrics.json").exists()):
+        subprocess.run([sys.executable, "train_model.py"], cwd=root, check=True)
+    return True
+
+
+first_run_setup()
+
+
 # ---------------- sidebar ----------------
 con = db.connect()
 ponds = db.get_ponds(con)
