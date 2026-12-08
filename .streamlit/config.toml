@@ -1,0 +1,7 @@
+# Theme estimated from the design mock-ups (adjust hex codes freely)
+[theme]
+primaryColor = "#1B9AAA"
+backgroundColor = "#EAF8FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0B3C49"
+font = "sans serif"

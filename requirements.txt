@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+streamlit>=1.50
+plotly
+# optional:
+# shap        (explanations; occlusion is used otherwise)
+# langgraph   (the agent runs on it when installed; plain Python otherwise)
