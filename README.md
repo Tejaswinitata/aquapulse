@@ -5,6 +5,10 @@ AquaPulse AI watches fish-pond water quality, forecasts risk 30 minutes ahead, e
 
 > Smart Farms. Healthy Waters.
 
+**Live demo: https://aquapulse-ai.streamlit.app/**
+
+The demo runs on Streamlit Community Cloud. The first load can take a minute or two (the model is trained on startup), and the app goes to sleep when nobody has visited for a while, so wake it with the button if you see the sleep page. The hosted demo uses simulated data and rule-based alert messages. Telegram alerts, the Groq-written messages and live streaming mode need your own keys and run locally (see [Getting started](#getting-started)).
+
 ![Live status, Pond 1](assets/live-status-1.png)
 
 ---
